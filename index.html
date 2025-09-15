@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éclat de Femme | Luxe, Beauté & Élégance</title>
+    <meta name="description" content="Découvrez l'excellence du luxe avec Éclat de Femme. Cosmétiques haut de gamme, mode élégante et bien-être raffiné pour une beauté éclatante.">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    
+    <!-- Preload des polices critiques -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nude: '#F3E7D8',
+                        gold: '#C5A04A', // Or plus doux et élégant
+                        goldDark: '#B08D3E', // Pour les états hover
+                        sage: '#8A9B6E',
+                        sageLight: '#A8B89B', // Variante plus claire
+                        cream: '#FFF9F0',
+                        dark: '#2C2C2C', // Pour un texte plus doux que le noir pur
+                    },
+                    fontFamily: {
+                        elegant: ['"Playfair Display"', 'serif'],
+                        modern: ['"Montserrat"', 'sans-serif'],
+                    },
+                    spacing: {
+                        '128': '32rem',
+                        '144': '36rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -15px rgba(0, 0, 0, 0.1)',
+                        'card-hover': '0 20px 40px -10px rgba(0, 0, 0, 0.15)',
+                    },
+                    transitionDuration: {
+                        '400': '400ms',
+                        '600': '600ms',
+                    }
+                }
+            },
+            plugins: [
+                function({ addUtilities }) {
+                    const newUtilities = {
+                        '.text-shadow': {
+                            'text-shadow': '0 2px 4px rgba(0,0,0,0.1)',
+                        },
+                        '.text-shadow-md': {
+                            'text-shadow': '0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08)',
+                        },
+                        '.text-shadow-lg': {
+                            'text-shadow': '0 15px 30px rgba(0,0,0,0.11), 0 5px 15px rgba(0,0,0,0.08)',
+                        },
+                        '.text-shadow-none': {
+                            'text-shadow': 'none',
+                        },
+                    }
+                    addUtilities(newUtilities)
+                }
+            ]
+        }
+    </script>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <!-- Font Awesome pour des icônes supplémentaires -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Styles de base améliorés */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        
+        /* Effet verre moderne */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Héro section */
+        .hero-video,
+        .hero-slide img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.9);
+        }
+        
+        /* Cartes produits améliorées */
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.02) 100%);
+            z-index: 1;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            opacity: 0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-card:hover::before {
+            opacity: 1;
+        }
+        
+        .product-card .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.03) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Effet de survol des boutons */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3E7D8 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #C5A04A 0%, #E8D9B5 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .btn-gold:hover::before {
+            opacity: 1;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 160, 74, 0.2);
+        }
+        
+        .btn-outline-gold {
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-gold:hover {
+            background-color: #D4AF37;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 160, 74, 0.2);
+        }
+        
+        /* Animation de soulignement des liens de navigation */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Effet de parallaxe amélioré */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+        
+        .parallax::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+        
+        .parallax > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Animation de chargement */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        /* Personnalisation des barres de défilement */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #C5A04A;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B08D3E;
+        }
+        
+        /* Amélioration de la lisibilité */
+        p, li {
+            line-height: 1.8;
+            color: #4A4A4A;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.3;
+            font-weight: 600;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .parallax {
+                background-attachment: scroll;
+            }
+            
+            .hero-video {
+                height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body class="font-modern bg-cream text-dark antialiased">
+    <!-- Header -->
+    <header class="fixed w-full z-50 transition-all duration-300" style="backdrop-filter: blur(10px);">
+        <div class="container mx-auto px-4">
+            <nav class="flex justify-between items-center py-4">
+                <a href="#" class="font-elegant text-2xl md:text-3xl font-bold text-gold tracking-wider">
+                    <span class="text-dark">Éclat</span> de Femme
+                </a>
+                
+                <!-- Navigation desktop -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#cosmetics" class="nav-link text-dark hover:text-gold transition-colors duration-300">Cosmétiques</a>
+                    <a href="#fashion" class="nav-link text-dark hover:text-gold transition-colors duration-300">Mode</a>
+                    <a href="#wellness" class="nav-link text-dark hover:text-gold transition-colors duration-300">Bien-être</a>
+                    <a href="#about" class="nav-link text-dark hover:text-gold transition-colors duration-300">Notre Histoire</a>
+                    <div class="h-6 w-px bg-gray-300 mx-2"></div>
+                    <div class="flex items-center space-x-4">
+                        <a href="#" class="text-dark hover:text-gold transition-colors duration-300">
+                            <i data-feather="search" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-dark hover:text-gold transition-colors duration-300 relative">
+                            <i data-feather="shopping-bag" class="w-5 h-5"></i>
+                            <span class="absolute -top-2 -right-2 bg-gold text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                        </a>
+                    </div>
+                    <button class="btn-gold px-6 py-2.5 rounded-full text-white font-medium text-sm tracking-wide transition-all duration-300 transform hover:scale-105">
+                        Collection
+                    </button>
+                </div>
+                
+                <!-- Bouton menu mobile -->
+                <div class="lg:hidden flex items-center space-x-4">
+                    <a href="#" class="text-dark hover:text-gold">
+                        <i data-feather="search" class="w-5 h-5"></i>
+                    </a>
+                    <button id="menu-toggle" class="text-dark hover:text-gold focus:outline-none">
+                        <i data-feather="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        
+        <!-- Menu mobile -->
+        <div id="mobile-menu" class="lg:hidden hidden absolute top-full left-0 w-full bg-white shadow-lg z-50 transform transition-all duration-300 ease-in-out">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex flex-col space-y-6">
+                    <a href="#cosmetics" class="text-dark hover:text-gold transition-colors duration-300 py-2 border-b border-gray-100">Cosmétiques</a>
+                    <a href="#fashion" class="text-dark hover:text-gold transition-colors duration-300 py-2 border-b border-gray-100">Mode</a>
+                    <a href="#wellness" class="text-dark hover:text-gold transition-colors duration-300 py-2 border-b border-gray-100">Bien-être</a>
+                    <a href="#about" class="text-dark hover:text-gold transition-colors duration-300 py-2 border-b border-gray-100">Notre Histoire</a>
+                    <div class="pt-4">
+                        <button class="w-full btn-gold px-6 py-3 rounded-full text-white font-medium text-sm tracking-wider uppercase transition-all duration-300">
+                            Découvrir la collection
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-center space-x-6 pt-4 border-t border-gray-100">
+                        <a href="#" class="text-dark hover:text-gold transition-colors duration-300">
+                            <i data-feather="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-dark hover:text-gold transition-colors duration-300">
+                            <i data-feather="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-dark hover:text-gold transition-colors duration-300">
+                            <i data-feather="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Diaporama d'images -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="relative w-full h-full">
+                <!-- Images du diaporama -->
+                <div class="absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out opacity-100" id="slide-1">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Produits de beauté" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out opacity-0" id="slide-2">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Soin du visage" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out opacity-0" id="slide-3">
+                    <img src="https://images.unsplash.com/photo-1556228578-2c85130fa0d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Cosmétiques de luxe" class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Overlay pour améliorer la lisibilité du texte -->
+                <div class="absolute inset-0 bg-gradient-to-r from-dark/40 to-dark/20"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent"></div>
+                
+                <!-- Contrôles du diaporama -->
+                <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-70 hover:bg-opacity-100 transition-all duration-300 slider-dot active" data-slide="1"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-70 hover:bg-opacity-100 transition-all duration-300 slider-dot" data-slide="2"></button>
+                    <button class="w-3 h-3 rounded-full bg-white bg-opacity-70 hover:bg-opacity-100 transition-all duration-300 slider-dot" data-slide="3"></button>
+                </div>
+                
+                <!-- Boutons de navigation -->
+                <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-30 hover:bg-opacity-50 rounded-full p-2 z-10 transition-all duration-300 focus:outline-none" id="prev-slide">
+                    <i data-feather="chevron-left" class="w-6 h-6 text-white"></i>
+                </button>
+                <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-30 hover:bg-opacity-50 rounded-full p-2 z-10 transition-all duration-300 focus:outline-none" id="next-slide">
+                    <i data-feather="chevron-right" class="w-6 h-6 text-white"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Contenu principal -->
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+            <div class="mb-8">
+                <span class="inline-block px-4 py-1 text-sm text-gold bg-white/10 backdrop-blur-sm rounded-full border border-gold/20 mb-6">Nouvelle Collection Printemps/Été 2025</span>
+                <h1 class="font-elegant text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-bold mb-6 leading-tight">
+                    <span class="block">Sublimez votre beauté</span>
+                    <span class="text-gold">naturellement</span>
+                </h1>
+                <p class="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Découvrez l'art de la beauté raffinée avec nos collections exclusives de produits de luxe, conçus pour révéler votre éclat intérieur.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#collections" class="btn-gold px-8 py-3.5 rounded-full text-white font-medium text-base tracking-wider uppercase transform transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center">
+                        Explorer la collection
+                        <i data-feather="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                    <a href="#about" class="btn-outline-gold px-8 py-3.5 rounded-full font-medium text-base tracking-wider uppercase transition-all duration-300 flex items-center">
+                        <i data-feather="info" class="mr-2 w-4 h-4"></i>
+                        En savoir plus
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Badges de confiance -->
+            <div class="mt-16 flex flex-wrap justify-center items-center gap-6 opacity-90">
+                <div class="flex items-center space-x-2 text-white/80">
+                    <i data-feather="check-circle" class="text-gold w-5 h-5"></i>
+                    <span class="text-sm font-medium">100% Naturel</span>
+                </div>
+                <div class="h-4 w-px bg-white/30"></div>
+                <div class="flex items-center space-x-2 text-white/80">
+                    <i data-feather="award" class="text-gold w-5 h-5"></i>
+                    <span class="text-sm font-medium">Certifié Bio</span>
+                </div>
+                <div class="h-4 w-px bg-white/30"></div>
+                <div class="flex items-center space-x-2 text-white/80">
+                    <i data-feather="truck" class="text-gold w-5 h-5"></i>
+                    <span class="text-sm font-medium">Livraison offerte</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Défilement vers le bas -->
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center animate-bounce-slow">
+            <a href="#collections" class="group flex flex-col items-center text-white/70 hover:text-white transition-colors duration-300">
+                <span class="text-xs font-medium tracking-wider uppercase mb-2">Découvrir</span>
+                <i data-feather="chevron-down" class="w-6 h-6 group-hover:translate-y-1 transition-transform duration-300"></i>
+            </a>
+        </div>
+        
+        <!-- Réseaux sociaux -->
+        <div class="hidden lg:flex flex-col items-center space-y-6 absolute left-10 bottom-1/2 transform translate-y-1/2">
+            <a href="#" class="text-white/70 hover:text-gold transition-colors duration-300 transform hover:-translate-x-1">
+                <i data-feather="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="text-white/70 hover:text-gold transition-colors duration-300 transform hover:-translate-x-1">
+                <i data-feather="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="text-white/70 hover:text-gold transition-colors duration-300 transform hover:-translate-x-1">
+                <i data-feather="twitter" class="w-5 h-5"></i>
+            </a>
+            <span class="w-px h-16 bg-white/30 mt-4"></span>
+        </div>
+        
+        <!-- Compte à rebours ou promotion -->
+        <div class="hidden lg:block absolute right-10 bottom-1/2 transform translate-y-1/2 text-center">
+            <div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/10">
+                <p class="text-white/90 text-sm mb-2">Offre spéciale se termine dans</p>
+                <div class="flex space-x-2">
+                    <div class="flex flex-col items-center">
+                        <span class="bg-white/90 text-dark font-bold text-xl w-12 h-12 flex items-center justify-center rounded">02</span>
+                        <span class="text-white/70 text-xs mt-1">Jours</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="bg-white/90 text-dark font-bold text-xl w-12 h-12 flex items-center justify-center rounded">12</span>
+                        <span class="text-white/70 text-xs mt-1">Heures</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="bg-white/90 text-dark font-bold text-xl w-12 h-12 flex items-center justify-center rounded">45</span>
+                        <span class="text-white/70 text-xs mt-1">Min</span>
+                    </div>
+                </div>
+                <button class="mt-3 text-xs text-gold font-medium hover:underline">Voir l'offre</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section id="collections" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block text-gold font-medium mb-3">Nos Collections</span>
+                <h2 class="font-elegant text-4xl md:text-5xl text-dark mb-6">Découvrez l'Excellence</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6"></div>
+                <p class="text-dark/70 max-w-2xl mx-auto text-lg">
+                    Explorez nos collections soigneusement sélectionnées pour sublimer votre beauté naturelle et votre style unique.
+                </p>
+            </div>
+            
+            <!-- Cosmetics -->
+            <div class="mb-24">
+                <div class="flex justify-between items-center mb-10">
+                    <h3 class="font-elegant text-3xl text-sage">Cosmétiques de Luxe</h3>
+                    <a href="#" class="text-gold hover:underline">Voir tout</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Product 1 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/cosmetic/640x360/1" alt="Crème de nuit régénérante" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Crème de nuit régénérante</h4>
+                            <p class="text-gray-600 mb-4">Illuminez votre peau pendant votre sommeil</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">89€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/cosmetic/640x360/2" alt="Sérum éclat doré" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Sérum éclat doré</h4>
+                            <p class="text-gray-600 mb-4">Un teint radieux en quelques gouttes</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">120€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/cosmetic/640x360/3" alt="Masque en or 24 carats" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Masque en or 24 carats</h4>
+                            <p class="text-gray-600 mb-4">Un soin luxueux pour une peau lumineuse</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">150€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/cosmetic/640x360/4" alt="Rouge à lèvres premium" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Rouge à lèvres premium</h4>
+                            <p class="text-gray-600 mb-4">Couleur intense et hydratation longue durée</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">65€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fashion -->
+            <div id="fashion" class="mb-24" data-aos="fade-up">
+                <div class="flex justify-between items-center mb-10">
+                    <h3 class="font-elegant text-3xl text-sage">Mode & Élégance</h3>
+                    <a href="#" class="text-gold hover:underline">Voir tout</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Product 1 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/fashion/640x360/1" alt="Robe du soir dorée" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Robe du soir dorée</h4>
+                            <p class="text-gray-600 mb-4">Élégance intemporelle pour vos soirées</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">450€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/fashion/640x360/2" alt="Veste en soie brodée" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Veste en soie brodée</h4>
+                            <p class="text-gray-600 mb-4">Pièce unique pour un style raffiné</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">380€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/fashion/640x360/3" alt="Ensemble pantalon premium" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Ensemble pantalon premium</h4>
+                            <p class="text-gray-600 mb-4">Confort et élégance pour le quotidien</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">290€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/fashion/640x360/4" alt="Écharpe en cachemire" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Écharpe en cachemire</h4>
+                            <p class="text-gray-600 mb-4">Douceur et chaleur pour l'hiver</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">180€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wellness -->
+            <div id="wellness" data-aos="fade-up">
+                <div class="flex justify-between items-center mb-10">
+                    <h3 class="font-elegant text-3xl text-sage">Bien-être & Compléments</h3>
+                    <a href="#" class="text-gold hover:underline">Voir tout</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Product 1 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/wellness/640x360/1" alt="Complexe anti-âge" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Complexe anti-âge</h4>
+                            <p class="text-gray-600 mb-4">Nutrition profonde pour votre peau</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">75€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/wellness/640x360/2" alt="Détox nocturne" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Détox nocturne</h4>
+                            <p class="text-gray-600 mb-4">Purification pendant votre sommeil</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">60€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/wellness/640x360/3" alt="Boost énergie" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Boost énergie</h4>
+                            <p class="text-gray-600 mb-4">Vitalité et tonus au quotidien</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">55€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-md transition duration-500">
+                        <div class="relative overflow-hidden h-80">
+                            <img src="http://static.photos/wellness/640x360/4" alt="Sommeil réparateur" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <button class="p-2 bg-white rounded-full shadow hover:bg-gold hover:text-white transition">
+                                    <i data-feather="heart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-semibold text-lg mb-2">Sommeil réparateur</h4>
+                            <p class="text-gray-600 mb-4">Nuits paisibles et récupération optimale</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gold font-semibold">65€</span>
+                                <button class="px-4 py-2 bg-sage text-white rounded-full text-sm hover:bg-opacity-90 transition">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-nude" data-aos="fade-up">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <img src="http://static.photos/studio/1200x630/1" alt="Notre équipe" class="rounded-xl shadow-xl w-full h-auto">
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <h2 class="font-elegant text-4xl text-gray-800 mb-6">Notre Histoire</h2>
+                    <p class="text-gray-600 mb-6">
+                        Fondée en 2010, Éclat de Femme est née de la passion pour l'authenticité et la beauté intérieure. 
+                        Notre mission est de vous accompagner dans la révélation de votre éclat unique à travers des produits 
+                        soigneusement sélectionnés pour leur qualité et leur éthique.
+                    </p>
+                    <p class="text-gray-600 mb-8">
+                        Chaque produit dans notre boutique reflète notre engagement envers l'excellence, le luxe accessible 
+                        et le bien-être holistique. Nous croyons que la vraie beauté émane d'une harmonie entre le corps, 
+                        l'esprit et l'environnement.
+                    </p>
+                    <button class="px-8 py-3 bg-sage text-white rounded-full hover:bg-opacity-90 transition gold-glow">Découvrir notre philosophie</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block text-gold font-medium mb-3">Témoignages</span>
+                <h2 class="font-elegant text-4xl md:text-5xl text-dark mb-6">Ce que disent nos clientes</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6"></div>
+                <p class="text-dark/70 max-w-2xl mx-auto text-lg">
+                    Découvrez les retours de nos clientes satisfaites qui ont adopté nos produits et services.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex justify-center mb-6">
+                        <div class="text-gold text-4xl">"</div>
+                    </div>
+                    <p class="text-gray-600 mb-8 text-center italic relative before:content-['"'] before:absolute before:top-0 before:left-0 before:text-6xl before:opacity-10 before:font-serif">
+                        Les produits Éclat de Femme ont transformé ma routine beauté. Ma peau n'a jamais été aussi éclatante et saine. La qualité est vraiment au rendez-vous !
+                    </p>
+                    <div class="flex items-center justify-center space-x-4">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-gold p-0.5">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80" alt="Sophie Martin" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold text-dark">Sophie Martin</h4>
+                            <p class="text-sm text-gray-500">Paris, France</p>
+                            <div class="flex mt-1">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex justify-center mb-6">
+                        <div class="text-gold text-4xl">"</div>
+                    </div>
+                    <p class="text-gray-600 mb-8 text-center italic">
+                        La qualité des vêtements est exceptionnelle. Je reçois des compliments à chaque fois que je les porte. Le service client est également irréprochable !
+                    </p>
+                    <div class="flex items-center justify-center space-x-4">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-gold p-0.5">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80" alt="Camille Dubois" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold text-dark">Camille Dubois</h4>
+                            <p class="text-sm text-gray-500">Lyon, France</p>
+                            <div class="flex mt-1">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex justify-center mb-6">
+                        <div class="text-gold text-4xl">"</div>
+                    </div>
+                    <p class="text-gray-600 mb-8 text-center italic">
+                        Un service client au top et des produits qui tiennent toutes leurs promesses. Je recommande vivement à toutes mes amies ! L'expérience d'achat est vraiment premium.
+                    </p>
+                    <div class="flex items-center justify-center space-x-4">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-gold p-0.5">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=688&q=80" alt="Émilie Leroy" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold text-dark">Émilie Leroy</h4>
+                            <p class="text-sm text-gray-500">Bordeaux, France</p>
+                            <div class="flex mt-1">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 text-gray-300 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logo Cloud -->
+            <div class="mt-24" data-aos="fade-up">
+                <p class="text-center text-gray-500 text-sm uppercase tracking-wider mb-8">Ils nous font confiance</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center opacity-60">
+                    <img src="https://via.placeholder.com/150x60?text=BRAND+1" alt="Marque partenaire" class="h-12 w-auto mx-auto grayscale hover:grayscale-0 transition-all duration-300">
+                    <img src="https://via.placeholder.com/150x60?text=BRAND+2" alt="Marque partenaire" class="h-10 w-auto mx-auto grayscale hover:grayscale-0 transition-all duration-300">
+                    <img src="https://via.placeholder.com/150x60?text=BRAND+3" alt="Marque partenaire" class="h-14 w-auto mx-auto grayscale hover:grayscale-0 transition-all duration-300">
+                    <img src="https://via.placeholder.com/150x60?text=BRAND+4" alt="Marque partenaire" class="h-12 w-auto mx-auto grayscale hover:grayscale-0 transition-all duration-300">
+                    <img src="https://via.placeholder.com/150x60?text=BRAND+5" alt="Marque partenaire" class="h-10 w-auto mx-auto grayscale hover:grayscale-0 transition-all duration-300">
+                    <img src="https://via.placeholder.com/150x60?text=BRAND+6" alt="Marque partenaire" class="h-14 w-auto mx-auto grayscale hover:grayscale-0 transition-all duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="py-24 px-6 bg-gradient-to-b from-nude/30 to-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block text-gold font-medium mb-3">Notre Blog</span>
+                <h2 class="font-elegant text-4xl md:text-5xl text-dark mb-6">Conseils & Inspiration</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6"></div>
+                <p class="text-dark/70 max-w-2xl mx-auto text-lg">
+                    Découvrez nos articles pour sublimer votre beauté et bien-être au quotidien
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Routine beauté" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <div class="inline-block bg-white text-xs font-medium px-3 py-1 rounded-full text-dark mb-2">BEAUTÉ</div>
+                            <span class="text-white text-sm font-medium block">10 MIN READ</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span>15 septembre 2025</span>
+                            <span class="mx-2">•</span>
+                            <span>Par Marie L.</span>
+                        </div>
+                        <h3 class="font-semibold text-xl mb-3 text-dark group-hover:text-gold transition-colors duration-300">Routine beauté du matin pour un teint radieux</h3>
+                        <p class="text-gray-600 mb-5">Découvrez comment préparer votre peau pour une journée éclatante avec ces étapes simples mais efficaces pour une routine beauté matinale optimale.</p>
+                        <a href="#" class="inline-flex items-center text-gold font-medium group-hover:underline">
+                            Lire l'article
+                            <i data-feather="arrow-right" class="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Article 2 -->
+                <article class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Alimentation" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <div class="inline-block bg-white text-xs font-medium px-3 py-1 rounded-full text-dark mb-2">NUTRITION</div>
+                            <span class="text-white text-sm font-medium block">8 MIN READ</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span>10 septembre 2025</span>
+                            <span class="mx-2">•</span>
+                            <span>Par Sophie T.</span>
+                        </div>
+                        <h3 class="font-semibold text-xl mb-3 text-dark group-hover:text-gold transition-colors duration-300">Les aliments qui boostent votre éclat naturel</h3>
+                        <p class="text-gray-600 mb-5">Votre assiette peut être votre meilleur allié beauté. Découvrez les superaliments à intégrer à votre alimentation pour une peau rayonnante.</p>
+                        <a href="#" class="inline-flex items-center text-gold font-medium group-hover:underline">
+                            Lire l'article
+                            <i data-feather="arrow-right" class="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Article 3 -->
+                <article class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Style" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <div class="inline-block bg-white text-xs font-medium px-3 py-1 rounded-full text-dark mb-2">MODE</div>
+                            <span class="text-white text-sm font-medium block">12 MIN READ</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span>5 septembre 2025</span>
+                            <span class="mx-2">•</span>
+                            <span>Par Claire D.</span>
+                        </div>
+                        <h3 class="font-semibold text-xl mb-3 text-dark group-hover:text-gold transition-colors duration-300">Comment adapter les tendances à votre style</h3>
+                        <p class="text-gray-600 mb-5">Pas besoin de tout changer ! Nos conseils pour intégrer les nouveautés de la saison tout en restant fidèle à votre personnalité unique.</p>
+                        <a href="#" class="inline-flex items-center text-gold font-medium group-hover:underline">
+                            Lire l'article
+                            <i data-feather="arrow-right" class="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center mt-16" data-aos="fade-up" data-aos-delay="100">
+                <a href="#" class="inline-flex items-center justify-center px-8 py-3.5 border border-gold text-gold rounded-full font-medium text-sm uppercase tracking-wider hover:bg-gold hover:text-white transition-all duration-300 group">
+                    Voir tous les articles
+                    <i data-feather="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                </a>
+            </div>
+            
+            <!-- Newsletter -->
+            <div class="mt-24 bg-white rounded-2xl shadow-xl overflow-hidden" data-aos="fade-up">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <div class="p-10 lg:p-12 bg-gradient-to-br from-sage to-sageLight text-white flex flex-col justify-center">
+                        <span class="inline-block text-white/80 font-medium mb-3">Restez informé</span>
+                        <h3 class="font-elegant text-3xl md:text-4xl mb-4">Newsletter</h3>
+                        <p class="text-white/90 mb-6">Abonnez-vous pour recevoir en exclusivité nos dernières nouveautés, offres spéciales et conseils beauté directement dans votre boîte mail.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-white hover:text-gold transition-colors duration-300">
+                                <i data-feather="instagram" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="text-white hover:text-gold transition-colors duration-300">
+                                <i data-feather="facebook" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="text-white hover:text-gold transition-colors duration-300">
+                                <i data-feather="twitter" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="text-white hover:text-gold transition-colors duration-300">
+                                <i data-feather="youtube" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-10 lg:p-12 flex flex-col justify-center">
+                        <form class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Votre nom</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent transition" placeholder="Votre nom">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Votre email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent transition" placeholder="votre@email.com" required>
+                            </div>
+                            <div class="pt-2">
+                                <button type="submit" class="w-full btn-gold px-6 py-3.5 rounded-full text-white font-medium text-sm uppercase tracking-wider hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                                    <span>S'abonner</span>
+                                    <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-3">En vous abonnant, vous acceptez notre <a href="#" class="text-gold hover:underline">Politique de confidentialité</a>. Désabonnez-vous à tout moment.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Gallery -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="inline-block text-gold font-medium mb-3">Notre Univers</span>
+                <h2 class="font-elegant text-4xl md:text-5xl text-dark mb-6">Suivez-nous sur Instagram</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6"></div>
+                <p class="text-dark/70 max-w-2xl mx-auto text-lg mb-8">
+                    Découvrez notre univers et partagez vos moments #EclatDeFemme
+                </p>
+                <a href="#" class="inline-flex items-center text-gold font-medium hover:underline group">
+                    @eclatdefemme
+                    <i data-feather="instagram" class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-0.5 bg-gray-100 rounded-xl overflow-hidden" data-aos="fade-up">
+                <a href="#" class="group relative aspect-square overflow-hidden bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80" 
+                         alt="Instagram post" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-white text-center p-4">
+                            <div class="flex justify-center space-x-4 mb-2">
+                                <span class="flex items-center">
+                                    <i data-feather="heart" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">1.2k</span>
+                                </span>
+                                <span class="flex items-center">
+                                    <i data-feather="message-circle" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">42</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="group relative aspect-square overflow-hidden bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80" 
+                         alt="Instagram post" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-white text-center p-4">
+                            <div class="flex justify-center space-x-4 mb-2">
+                                <span class="flex items-center">
+                                    <i data-feather="heart" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">987</span>
+                                </span>
+                                <span class="flex items-center">
+                                    <i data-feather="message-circle" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">35</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="group relative aspect-square overflow-hidden bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" 
+                         alt="Instagram post" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-white text-center p-4">
+                            <div class="flex justify-center space-x-4 mb-2">
+                                <span class="flex items-center">
+                                    <i data-feather="heart" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">2.1k</span>
+                                </span>
+                                <span class="flex items-center">
+                                    <i data-feather="message-circle" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">87</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="group relative aspect-square overflow-hidden bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                         alt="Instagram post" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-white text-center p-4">
+                            <div class="flex justify-center space-x-4 mb-2">
+                                <span class="flex items-center">
+                                    <i data-feather="heart" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">1.5k</span>
+                                </span>
+                                <span class="flex items-center">
+                                    <i data-feather="message-circle" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">63</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="group relative aspect-square overflow-hidden bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1515886653613-9b6dbe47e5a1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                         alt="Instagram post" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-white text-center p-4">
+                            <div class="flex justify-center space-x-4 mb-2">
+                                <span class="flex items-center">
+                                    <i data-feather="heart" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">2.4k</span>
+                                </span>
+                                <span class="flex items-center">
+                                    <i data-feather="message-circle" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">124</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="group relative aspect-square overflow-hidden bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1617137968423-efcd26539299?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                         alt="Instagram post" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-white text-center p-4">
+                            <div class="flex justify-center space-x-4 mb-2">
+                                <span class="flex items-center">
+                                    <i data-feather="heart" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">1.8k</span>
+                                </span>
+                                <span class="flex items-center">
+                                    <i data-feather="message-circle" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">76</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="group relative aspect-square overflow-hidden bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1595477035889-88451f7f612c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                         alt="Instagram post" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-white text-center p-4">
+                            <div class="flex justify-center space-x-4 mb-2">
+                                <span class="flex items-center">
+                                    <i data-feather="heart" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">2.7k</span>
+                                </span>
+                                <span class="flex items-center">
+                                    <i data-feather="message-circle" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">143</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="group relative aspect-square overflow-hidden bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80" 
+                         alt="Instagram post" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-white text-center p-4">
+                            <div class="flex justify-center space-x-4 mb-2">
+                                <span class="flex items-center">
+                                    <i data-feather="heart" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">1.9k</span>
+                                </span>
+                                <span class="flex items-center">
+                                    <i data-feather="message-circle" class="w-5 h-5 mr-1"></i>
+                                    <span class="text-sm font-medium">82</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="100">
+                <a href="#" class="inline-flex items-center justify-center px-8 py-3.5 border border-gold text-gold rounded-full font-medium text-sm uppercase tracking-wider hover:bg-gold hover:text-white transition-all duration-300 group">
+                    <i data-feather="instagram" class="w-5 h-5 mr-2"></i>
+                    Nous suivre sur Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-20 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+                <div class="lg:col-span-2">
+                    <a href="#" class="font-elegant text-2xl text-gold font-bold tracking-wider inline-block mb-6">
+                        <span class="text-white">Éclat</span> de Femme
+                    </a>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Sublimez votre beauté, révélez votre éclat avec nos collections exclusives de produits de luxe soigneusement sélectionnés pour vous.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-gold flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300 group">
+                            <i data-feather="instagram" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-gold flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300 group">
+                            <i data-feather="facebook" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-gold flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300 group">
+                            <i data-feather="twitter" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-gold flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300 group">
+                            <i data-feather="pinterest" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 hover:bg-gold flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300 group">
+                            <i data-feather="youtube" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg text-white mb-6 relative inline-block">
+                        <span class="relative z-10">Boutique</span>
+                        <span class="absolute bottom-0 left-0 w-full h-1 bg-gold/30 -z-0"></span>
+                    </h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Nouveautés
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Cosmétiques
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Mode
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Bien-être
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Offres spéciales
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg text-white mb-6 relative inline-block">
+                        <span class="relative z-10">À propos</span>
+                        <span class="absolute bottom-0 left-0 w-full h-1 bg-gold/30 -z-0"></span>
+                    </h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Notre histoire
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Nos valeurs
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Carrières
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Presse
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Blog
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg text-white mb-6 relative inline-block">
+                        <span class="relative z-10">Service client</span>
+                        <span class="absolute bottom-0 left-0 w-full h-1 bg-gold/30 -z-0"></span>
+                    </h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Contactez-nous
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            FAQ
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Livraison
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Retours & Échanges
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 flex items-center group">
+                            <i data-feather="chevron-right" class="w-3 h-3 mr-2 text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            Paiement sécurisé
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                        &copy; 2025 <span class="text-gold">Éclat de Femme</span>. Tous droits réservés.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                        <a href="#" class="text-gray-500 hover:text-gold transition-colors duration-300 text-xs sm:text-sm">Mentions légales</a>
+                        <a href="#" class="text-gray-500 hover:text-gold transition-colors duration-300 text-xs sm:text-sm">Politique de confidentialité</a>
+                        <a href="#" class="text-gray-500 hover:text-gold transition-colors duration-300 text-xs sm:text-sm">Conditions générales</a>
+                        <a href="#" class="text-gray-500 hover:text-gold transition-colors duration-300 text-xs sm:text-sm">Paramètres des cookies</a>
+                    </div>
+                </div>
+                
+                <div class="mt-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-xs">
+                    <div class="flex items-center space-x-2 mb-3 md:mb-0">
+                        <i data-feather="credit-card" class="w-4 h-4"></i>
+                        <span>Paiement sécurisé</span>
+                    </div>
+                    <div class="flex items-center space-x-2 mb-3 md:mb-0">
+                        <i data-feather="truck" class="w-4 h-4"></i>
+                        <span>Livraison dans le monde entier</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i data-feather="refresh-cw" class="w-4 h-4"></i>
+                        <span>Retours sous 30 jours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialisation de AOS (Animate On Scroll)
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+
+        // Initialisation des icônes Feather
+        feather.replace();
+
+        // Gestion du diaporama
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentSlide = 1;
+            const totalSlides = 3;
+            let slideInterval;
+            
+            // Fonction pour afficher un slide spécifique
+            function showSlide(slideNumber) {
+                // Masquer tous les slides
+                for (let i = 1; i <= totalSlides; i++) {
+                    const slide = document.getElementById(`slide-${i}`);
+                    const dot = document.querySelector(`.slider-dot[data-slide="${i}"]`);
+                    
+                    if (slide) slide.style.opacity = '0';
+                    if (dot) dot.classList.remove('active');
+                }
+                
+                // Afficher le slide actif
+                const activeSlide = document.getElementById(`slide-${slideNumber}`);
+                const activeDot = document.querySelector(`.slider-dot[data-slide="${slideNumber}"]`);
+                
+                if (activeSlide) activeSlide.style.opacity = '1';
+                if (activeDot) activeDot.classList.add('active');
+                
+                currentSlide = slideNumber;
+            }
+            
+            // Fonction pour passer au slide suivant
+            function nextSlide() {
+                let nextSlide = currentSlide + 1;
+                if (nextSlide > totalSlides) nextSlide = 1;
+                showSlide(nextSlide);
+            }
+            
+            // Démarrer le diaporama automatique
+            function startSlider() {
+                stopSlider(); // S'assurer qu'il n'y a pas d'intervalle en cours
+                slideInterval = setInterval(nextSlide, 5000); // Changement toutes les 5 secondes
+            }
+            
+            // Arrêter le diaporama
+            function stopSlider() {
+                if (slideInterval) {
+                    clearInterval(slideInterval);
+                }
+            }
+            
+            // Événements pour les boutons de navigation
+            document.getElementById('next-slide')?.addEventListener('click', () => {
+                nextSlide();
+                startSlider(); // Redémarrer le timer après une navigation manuelle
+            });
+            
+            document.getElementById('prev-slide')?.addEventListener('click', () => {
+                let prevSlide = currentSlide - 1;
+                if (prevSlide < 1) prevSlide = totalSlides;
+                showSlide(prevSlide);
+                startSlider(); // Redémarrer le timer après une navigation manuelle
+            });
+            
+            // Événements pour les points de navigation
+            document.querySelectorAll('.slider-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const slideNumber = parseInt(dot.getAttribute('data-slide'));
+                    showSlide(slideNumber);
+                    startSlider(); // Redémarrer le timer après une navigation manuelle
+                });
+            });
+            
+            // Démarrer le diaporama
+            showSlide(1);
+            startSlider();
+            
+            // Mettre en pause au survol
+            const sliderContainer = document.querySelector('.slider-container');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', stopSlider);
+                sliderContainer.addEventListener('mouseleave', startSlider);
+            }
+        });
+
+        // Menu mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const body = document.body;
+
+        menuToggle?.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            body.classList.toggle('overflow-hidden');
+            
+            // Changer l'icône du menu
+            const icon = menuToggle.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('data-feather', 'menu');
+            } else {
+                icon.setAttribute('data-feather', 'x');
+            }
+            feather.replace();
+        });
+
+        // Fermer le menu au clic sur un lien
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                body.classList.remove('overflow-hidden');
+                const icon = menuToggle?.querySelector('i');
+                if (icon) {
+                    icon.setAttribute('data-feather', 'menu');
+                    feather.replace();
+                }
+            });
+        });
+
+        // Ajouter une classe au scroll pour le header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header?.classList.add('bg-white/90', 'shadow-sm');
+                header?.classList.remove('bg-transparent');
+            } else {
+                header?.classList.remove('bg-white/90', 'shadow-sm');
+                header.classList.add('bg-transparent');
+                header.classList.remove('bg-opacity-90');
+            }
+        });
+        
+        const darkModeToggle = document.createElement('button');
+        darkModeToggle.className = 'fixed bottom-6 right-32 p-3 bg-gray-800 text-white rounded-full shadow-lg z-50 hover:bg-gray-700 transition gold-glow';
+        darkModeToggle.innerHTML = '<i data-feather="moon"></i>';
+        document.body.appendChild(darkModeToggle);
+        
+        darkModeToggle.addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+            const icon = darkModeToggle.querySelector('i');
+            if (document.documentElement.classList.contains('dark')) {
+                document.body.classList.add('bg-gray-900');
+                document.body.classList.remove('bg-cream');
+                icon.setAttribute('data-feather', 'sun');
+            } else {
+                document.body.classList.remove('bg-gray-900');
+                document.body.classList.add('bg-cream');
+                icon.setAttribute('data-feather', 'moon');
+            }
+            feather.replace();
+        });
+
+        // WhatsApp Chat Widget
+        const whatsappBtn = document.createElement('div');
+        whatsappBtn.className = 'fixed bottom-6 right-6 z-50 animate-bounce hover:animate-none';
+        whatsappBtn.innerHTML = `
+            <a href="https://wa.me/33123456789" target="_blank" class="block bg-[#25D366] text-white p-4 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-110">
+                <div class="relative">
+                    <i data-feather="message-circle" class="w-6 h-6"></i>
+                    <span class="absolute -top-2 -right-2 flex h-5 w-5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-5 w-5 bg-red-500 text-xs items-center justify-center">1</span>
+                    </span>
+                </div>
+            </a>
+        `;
+        document.body.appendChild(whatsappBtn);
+
+        // Animate WhatsApp button on hover
+        whatsappBtn.addEventListener('mouseenter', function() {
+            this.classList.add('animate-none');
+        });
+        whatsappBtn.addEventListener('mouseleave', function() {
+            this.classList.add('animate-bounce');
+        });
+
+        feather.replace();
+        // Add dark mode styles
+        const style = document.createElement('style');
+        style.textContent = `
+            .dark {
+                --tw-bg-opacity: 1;
+                background-color: rgba(17, 24, 39, var(--tw-bg-opacity));
+                color: rgba(229, 231, 235, var(--tw-text-opacity));
+            }
+            .dark .bg-white {
+                background-color: rgba(31, 41, 55, var(--tw-bg-opacity));
+            }
+            .dark .text-gray-800 {
+                color: rgba(229, 231, 235, var(--tw-text-opacity));
+            }
+            .dark .bg-cream {
+                background-color: rgba(17, 24, 39, var(--tw-bg-opacity));
+            }
+            .dark .bg-nude {
+                background-color: rgba(31, 41, 55, var(--tw-bg-opacity));
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
